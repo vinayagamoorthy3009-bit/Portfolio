@@ -662,6 +662,8 @@ transform:scale(1.05);
 
 .timeline{
 
+    width:100%;
+
     max-width:900px;
 
     margin:60px auto;
