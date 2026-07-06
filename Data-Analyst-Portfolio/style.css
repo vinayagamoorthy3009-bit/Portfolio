@@ -902,6 +902,54 @@ footer p{
 /* ==========================
    Responsive Design
 ========================== */
+/* new one */
+
+@media (max-width:768px){
+
+.navbar{
+    flex-direction:row;
+    flex-wrap:wrap;
+}
+
+.menu-toggle{
+    display:block;
+    font-size:30px;
+    background:none;
+    border:none;
+    cursor:pointer;
+}
+
+.nav-links{
+    display:none;
+    width:100%;
+    flex-direction:column;
+    text-align:center;
+    margin-top:20px;
+}
+
+.nav-links.active{
+    display:flex;
+}
+
+.resume-btn,
+#darkModeBtn{
+    display:none;
+}
+
+.hero{
+    flex-direction:column-reverse;
+    text-align:center;
+}
+
+}
+
+/*
+
+.menu-toggle{
+    display:none;
+}
+
+/* old one
 
 @media (max-width: 768px) {
 
@@ -965,6 +1013,7 @@ footer p{
     }
 
 }
+*/
 /* ==========================
    Back To Top
 ========================== */
