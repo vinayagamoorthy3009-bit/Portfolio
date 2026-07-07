@@ -866,6 +866,7 @@ margin-bottom:20px;
     border-radius:10px;
     font-size:16px;
     outline:none;
+    box-sizing:border-box;
 }
 
 .contact-form textarea{
@@ -873,9 +874,41 @@ margin-bottom:20px;
 }
 
 .contact-form button{
+    width:200px;
+    padding:15px;
     border:none;
     cursor:pointer;
-    width:200px;
+}
+
+/* Mobile Only */
+@media (max-width:768px){
+
+    .contact{
+        padding:50px 20px;
+    }
+
+    .contact-container{
+        display:flex;
+        flex-direction:column;
+    }
+
+    /* Contact Information First */
+    .contact-info{
+        order:1;
+        width:100%;
+    }
+
+    /* Form Below */
+    .contact-form{
+        order:2;
+        width:100%;
+        margin-top:20px;
+    }
+
+    .contact-form button{
+        width:100%;
+    }
+
 }
 /* ==========================
    Footer
