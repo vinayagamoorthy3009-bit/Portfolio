@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Unified Shopping Comparison</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Unified Shopping Comparison</h1>
+        <p>Compare product prices from multiple shopping platforms</p>
+    </header>
+
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <!-- Search -->
+        <form method="POST" class="search-box">
+
+            <input
+                type="text"
+                name="search"
+                placeholder="Search for a product..."
+                value="{{ search }}"
+            >
+
+            <button type="submit">
+                Search
+            </button>
+
+        </form>
+
+
+        <!-- Products -->
+        {% if products %}
+
+        <div class="product-grid">
+
+            {% for product in products %}
+
+            <div class="product-card">
+
+                <h2>{{ product.Product_Name }}</h2>
+
+                <p class="category">
+                    Category: {{ product.Category }}
+                </p>
+
+                <div class="prices">
+
+                    <p>
+                        <strong>Amazon:</strong>
+                        ₹{{ "{:,.0f}".format(product.Amazon) }}
+                    </p>
+
+                    <p>
+                        <strong>Flipkart:</strong>
+                        ₹{{ "{:,.0f}".format(product.Flipkart) }}
+                    </p>
+
+                    <p>
+                        <strong>Myntra:</strong>
+                        ₹{{ "{:,.0f}".format(product.Myntra) }}
+                    </p>
+
+                </div>
+
+                <hr>
+
+                {% set prices = [
+                    product.Amazon,
+                    product.Flipkart,
+                    product.Myntra
+                ] %}
+                <div class="best-price">
+
+                      <p>
+        🏆                  Best Price:
+                            ₹{{ "{:,.0f}".format(product.Best_Price) }}
+                     </p>
+
+                     <p>
+                        Best Platform:
+                        <strong>{{ product.Best_Platform }}</strong>
+                     </p>
+
+                 </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="no-result">
+
+            <h2>No Products Found</h2>
+
+            <p>
+                Try searching for another product.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
